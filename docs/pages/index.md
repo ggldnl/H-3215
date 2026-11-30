@@ -21,7 +21,7 @@ The servos are the biggest change between the two robots. H-0996's MG996R can on
 |---|---|
 | Servo driver and bus timing | Working, tested with 3 servos |
 | Raspberry Pi real-time setup | Working |
-| Robot model | Provisional: primitive shapes until the CAD exists |
+| Robot model | Built from the Fusion design: meshes, masses from the parts, the neck fixed for now |
 | Flat-ground policy | Trains in about 10 minutes in simulation |
 | Mechanical design | Not started |
 | Battery and camera | Chosen: 3S2P Li-ion pack, RealSense D435i |

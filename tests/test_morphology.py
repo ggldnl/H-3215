@@ -54,8 +54,10 @@ def test_h3215():
     robot = morphology.load()
     assert len(robot.legs) == 6 and all(len(leg.joints) == 3 for leg in robot.legs)
     assert robot.joints[:3] == ("leg_1_joint_1", "leg_1_joint_2", "leg_1_joint_3")
-    assert robot.home["leg_1_joint_2"] == 0.35 and robot.home["leg_6_joint_3"] == -0.25
-    assert abs(robot.base_height - 0.117) < 0.001
+    # Femurs horizontal (straight up in the CAD), tibias straight down
+    assert abs(robot.home["leg_1_joint_2"] + math.pi / 2) < 1e-4
+    assert abs(robot.home["leg_6_joint_3"] - 1.2865) < 1e-4
+    assert abs(robot.base_height - 0.0449) < 0.001
     assert robot.servo_ids["leg_1_joint_1"] == 1 and robot.servo_ids["leg_6_joint_3"] == 18
     assert robot.foot_sites[0] == "leg_1_foot" and robot.imu_site == "imu"
     assert "leg_1_foot_collision" not in robot.leg_collision_geoms

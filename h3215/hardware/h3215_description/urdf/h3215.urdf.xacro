@@ -20,387 +20,397 @@
 
   <link name="base">
     <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1.03"/>
-      <inertia ixx="0.00175958" ixy="0" ixz="0" iyy="0.00374233" iyz="0" izz="0.00488392"/>
+      <origin xyz="0.0173682 -0.000161966 0.0191196" rpy="0.0074706 -1.51915 3.12816"/>
+      <mass value="0.722192"/>
+      <inertia ixx="0.00559237" ixy="0" ixz="0" iyy="0.00375136" iyz="0" izz="0.00206513"/>
     </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.2 0.13 0.06"/></geometry>
-      <material name=""><color rgba="0.75 0.75 0.78 1"/></material>
-    </visual>
+    <!-- geom 0: type 7 not exported yet -->
+    <!-- geom 1: type 7 not exported yet -->
+    <!-- geom 2: type 7 not exported yet -->
+    <!-- geom 3: type 7 not exported yet -->
+    <!-- geom 4: type 7 not exported yet -->
+    <!-- geom 5: type 7 not exported yet -->
+    <!-- geom 6: type 7 not exported yet -->
+    <!-- geom 7: type 7 not exported yet -->
+    <!-- geom 8: type 7 not exported yet -->
+    <!-- geom 9: type 7 not exported yet -->
+    <!-- geom 10: type 7 not exported yet -->
+    <!-- geom 11: type 7 not exported yet -->
+    <!-- geom 12: type 7 not exported yet -->
+    <!-- geom 13: type 7 not exported yet -->
+    <!-- geom 14: type 7 not exported yet -->
+    <!-- geom 15: type 7 not exported yet -->
+    <!-- geom 16: type 7 not exported yet -->
+    <!-- geom 17: type 7 not exported yet -->
+    <!-- geom 18: type 7 not exported yet -->
+    <!-- geom 19: type 7 not exported yet -->
+    <!-- geom 20: type 7 not exported yet -->
   </link>
 
   <link name="leg_1_link_1">
     <inertial>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.57562e-05" ixy="0" ixz="0" iyy="2.3725e-05" iyz="0" izz="2.32813e-05"/>
+      <origin xyz="0.0333835 0.00025198 0.0255581" rpy="0.157074 -0.000293096 1.59233"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.17236e-05" ixy="0" ixz="0" iyy="2.02251e-05" iyz="0" izz="1.36185e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <geometry><box size="0.05 0.035 0.036"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 21: type 7 not exported yet -->
+    <!-- geom 22: type 7 not exported yet -->
+    <!-- geom 23: type 7 not exported yet -->
+    <!-- geom 24: type 7 not exported yet -->
   </link>
   <joint name="leg_1_joint_1" type="revolute">
     <parent link="base"/><child link="leg_1_link_1"/>
-    <origin xyz="0.082 -0.057 0" rpy="0 0 -0.7854"/>
+    <origin xyz="0.0928551 -0.0732273 0" rpy="0 0 -1.0472"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.785" upper="0.785" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_1_link_2">
     <inertial>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="5.72565e-05" ixy="0" ixz="0" iyy="5.72565e-05" iyz="0" izz="5.21419e-06"/>
+      <origin xyz="2.68848e-06 0.0192868 0.0412859" rpy="-0.0182902 7.58306e-06 0.000544063"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.59091e-05" ixy="0" ixz="0" iyy="2.26056e-05" iyz="0" izz="1.20282e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <geometry><cylinder radius="0.012" length="0.077"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 25: type 7 not exported yet -->
+    <!-- geom 26: type 7 not exported yet -->
+    <!-- geom 27: type 7 not exported yet -->
+    <!-- geom 28: type 7 not exported yet -->
   </link>
   <joint name="leg_1_joint_2" type="revolute">
     <parent link="leg_1_link_1"/><child link="leg_1_link_2"/>
-    <origin xyz="0.068 0 -0.022" rpy="0 0 0"/>
+    <origin xyz="0.03545 -0.0187 0.040325" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-2.18166" upper="0.523599" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_1_link_3">
     <inertial>
-      <origin xyz="0 0 -0.061" rpy="0 0 0"/>
-      <mass value="0.035"/>
-      <inertia ixx="4.93966e-05" ixy="0" ixz="0" iyy="4.93966e-05" iyz="0" izz="1.14229e-06"/>
+      <origin xyz="0.0224347 0.0186499 -0.0205977" rpy="0 -0.162729 0"/>
+      <mass value="0.0197937"/>
+      <inertia ixx="1.44703e-05" ixy="0" ixz="0" iyy="1.35167e-05" iyz="0" izz="3.96041e-06"/>
     </inertial>
+    <!-- geom 29: type 7 not exported yet -->
+    <!-- geom 30: type 7 not exported yet -->
+    <!-- geom 31: type 7 not exported yet -->
+    <!-- geom 32: type 7 not exported yet -->
+    <!-- geom 33: type 7 not exported yet -->
+    <!-- geom 34: type 7 not exported yet -->
     <visual>
-      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.008" length="0.105"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
-    <visual>
-      <origin xyz="0 0 -0.112" rpy="0 0 0"/>
-      <geometry><sphere radius="0.01"/></geometry>
+      <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
+      <geometry><sphere radius="0.005"/></geometry>
       <material name=""><color rgba="0.9 0.45 0.1 1"/></material>
     </visual>
   </link>
   <joint name="leg_1_joint_3" type="revolute">
     <parent link="leg_1_link_2"/><child link="leg_1_link_3"/>
-    <origin xyz="0.077 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.00045 0.05825" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.0872665" upper="2.96706" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_2_link_1">
     <inertial>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.57562e-05" ixy="0" ixz="0" iyy="2.3725e-05" iyz="0" izz="2.32813e-05"/>
+      <origin xyz="0.0333835 0.00025198 0.0255581" rpy="0.157074 -0.000293096 1.59233"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.17236e-05" ixy="0" ixz="0" iyy="2.02251e-05" iyz="0" izz="1.36185e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <geometry><box size="0.05 0.035 0.036"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 36: type 7 not exported yet -->
+    <!-- geom 37: type 7 not exported yet -->
+    <!-- geom 38: type 7 not exported yet -->
+    <!-- geom 39: type 7 not exported yet -->
   </link>
   <joint name="leg_2_joint_1" type="revolute">
     <parent link="base"/><child link="leg_2_link_1"/>
-    <origin xyz="0 -0.071 0" rpy="0 0 -1.5708"/>
+    <origin xyz="0 -0.08605 0" rpy="0 0 -1.5708"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.785" upper="0.785" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_2_link_2">
     <inertial>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="5.72565e-05" ixy="0" ixz="0" iyy="5.72565e-05" iyz="0" izz="5.21419e-06"/>
+      <origin xyz="2.68848e-06 0.0192868 0.0412859" rpy="-0.0182902 7.58306e-06 0.000544063"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.59091e-05" ixy="0" ixz="0" iyy="2.26056e-05" iyz="0" izz="1.20282e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <geometry><cylinder radius="0.012" length="0.077"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 40: type 7 not exported yet -->
+    <!-- geom 41: type 7 not exported yet -->
+    <!-- geom 42: type 7 not exported yet -->
+    <!-- geom 43: type 7 not exported yet -->
   </link>
   <joint name="leg_2_joint_2" type="revolute">
     <parent link="leg_2_link_1"/><child link="leg_2_link_2"/>
-    <origin xyz="0.068 0 -0.022" rpy="0 0 0"/>
+    <origin xyz="0.03545 -0.0187 0.040325" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-2.18166" upper="0.523599" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_2_link_3">
     <inertial>
-      <origin xyz="0 0 -0.061" rpy="0 0 0"/>
-      <mass value="0.035"/>
-      <inertia ixx="4.93966e-05" ixy="0" ixz="0" iyy="4.93966e-05" iyz="0" izz="1.14229e-06"/>
+      <origin xyz="0.0224347 0.0186499 -0.0205977" rpy="0 -0.162729 0"/>
+      <mass value="0.0197937"/>
+      <inertia ixx="1.44703e-05" ixy="0" ixz="0" iyy="1.35167e-05" iyz="0" izz="3.96041e-06"/>
     </inertial>
+    <!-- geom 44: type 7 not exported yet -->
+    <!-- geom 45: type 7 not exported yet -->
+    <!-- geom 46: type 7 not exported yet -->
+    <!-- geom 47: type 7 not exported yet -->
+    <!-- geom 48: type 7 not exported yet -->
+    <!-- geom 49: type 7 not exported yet -->
     <visual>
-      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.008" length="0.105"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
-    <visual>
-      <origin xyz="0 0 -0.112" rpy="0 0 0"/>
-      <geometry><sphere radius="0.01"/></geometry>
+      <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
+      <geometry><sphere radius="0.005"/></geometry>
       <material name=""><color rgba="0.9 0.45 0.1 1"/></material>
     </visual>
   </link>
   <joint name="leg_2_joint_3" type="revolute">
     <parent link="leg_2_link_2"/><child link="leg_2_link_3"/>
-    <origin xyz="0.077 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.00045 0.05825" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.0872665" upper="2.96706" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_3_link_1">
     <inertial>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.57562e-05" ixy="0" ixz="0" iyy="2.3725e-05" iyz="0" izz="2.32813e-05"/>
+      <origin xyz="0.0333835 0.00025198 0.0255581" rpy="0.157074 -0.000293096 1.59233"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.17236e-05" ixy="0" ixz="0" iyy="2.02251e-05" iyz="0" izz="1.36185e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <geometry><box size="0.05 0.035 0.036"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 51: type 7 not exported yet -->
+    <!-- geom 52: type 7 not exported yet -->
+    <!-- geom 53: type 7 not exported yet -->
+    <!-- geom 54: type 7 not exported yet -->
   </link>
   <joint name="leg_3_joint_1" type="revolute">
     <parent link="base"/><child link="leg_3_link_1"/>
-    <origin xyz="-0.082 -0.057 0" rpy="0 0 -2.3562"/>
+    <origin xyz="-0.0928551 -0.0732273 0" rpy="0 0 -2.09439"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.785" upper="0.785" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_3_link_2">
     <inertial>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="5.72565e-05" ixy="0" ixz="0" iyy="5.72565e-05" iyz="0" izz="5.21419e-06"/>
+      <origin xyz="2.68848e-06 0.0192868 0.0412859" rpy="-0.0182902 7.58306e-06 0.000544063"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.59091e-05" ixy="0" ixz="0" iyy="2.26056e-05" iyz="0" izz="1.20282e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <geometry><cylinder radius="0.012" length="0.077"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 55: type 7 not exported yet -->
+    <!-- geom 56: type 7 not exported yet -->
+    <!-- geom 57: type 7 not exported yet -->
+    <!-- geom 58: type 7 not exported yet -->
   </link>
   <joint name="leg_3_joint_2" type="revolute">
     <parent link="leg_3_link_1"/><child link="leg_3_link_2"/>
-    <origin xyz="0.068 0 -0.022" rpy="0 0 0"/>
+    <origin xyz="0.03545 -0.0187 0.040325" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-2.18166" upper="0.523599" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_3_link_3">
     <inertial>
-      <origin xyz="0 0 -0.061" rpy="0 0 0"/>
-      <mass value="0.035"/>
-      <inertia ixx="4.93966e-05" ixy="0" ixz="0" iyy="4.93966e-05" iyz="0" izz="1.14229e-06"/>
+      <origin xyz="0.0224347 0.0186499 -0.0205977" rpy="0 -0.162729 0"/>
+      <mass value="0.0197937"/>
+      <inertia ixx="1.44703e-05" ixy="0" ixz="0" iyy="1.35167e-05" iyz="0" izz="3.96041e-06"/>
     </inertial>
+    <!-- geom 59: type 7 not exported yet -->
+    <!-- geom 60: type 7 not exported yet -->
+    <!-- geom 61: type 7 not exported yet -->
+    <!-- geom 62: type 7 not exported yet -->
+    <!-- geom 63: type 7 not exported yet -->
+    <!-- geom 64: type 7 not exported yet -->
     <visual>
-      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.008" length="0.105"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
-    <visual>
-      <origin xyz="0 0 -0.112" rpy="0 0 0"/>
-      <geometry><sphere radius="0.01"/></geometry>
+      <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
+      <geometry><sphere radius="0.005"/></geometry>
       <material name=""><color rgba="0.9 0.45 0.1 1"/></material>
     </visual>
   </link>
   <joint name="leg_3_joint_3" type="revolute">
     <parent link="leg_3_link_2"/><child link="leg_3_link_3"/>
-    <origin xyz="0.077 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.00045 0.05825" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.0872665" upper="2.96706" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_4_link_1">
     <inertial>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.57562e-05" ixy="0" ixz="0" iyy="2.3725e-05" iyz="0" izz="2.32813e-05"/>
+      <origin xyz="0.0333835 0.00025198 0.0255581" rpy="0.157074 -0.000293096 1.59233"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.17236e-05" ixy="0" ixz="0" iyy="2.02251e-05" iyz="0" izz="1.36185e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <geometry><box size="0.05 0.035 0.036"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 66: type 7 not exported yet -->
+    <!-- geom 67: type 7 not exported yet -->
+    <!-- geom 68: type 7 not exported yet -->
+    <!-- geom 69: type 7 not exported yet -->
   </link>
   <joint name="leg_4_joint_1" type="revolute">
     <parent link="base"/><child link="leg_4_link_1"/>
-    <origin xyz="-0.082 0.057 0" rpy="0 0 2.3562"/>
+    <origin xyz="-0.0928551 0.0732273 0" rpy="0 0 2.09439"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.785" upper="0.785" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_4_link_2">
     <inertial>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="5.72565e-05" ixy="0" ixz="0" iyy="5.72565e-05" iyz="0" izz="5.21419e-06"/>
+      <origin xyz="2.68848e-06 0.0192868 0.0412859" rpy="-0.0182902 7.58306e-06 0.000544063"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.59091e-05" ixy="0" ixz="0" iyy="2.26056e-05" iyz="0" izz="1.20282e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <geometry><cylinder radius="0.012" length="0.077"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 70: type 7 not exported yet -->
+    <!-- geom 71: type 7 not exported yet -->
+    <!-- geom 72: type 7 not exported yet -->
+    <!-- geom 73: type 7 not exported yet -->
   </link>
   <joint name="leg_4_joint_2" type="revolute">
     <parent link="leg_4_link_1"/><child link="leg_4_link_2"/>
-    <origin xyz="0.068 0 -0.022" rpy="0 0 0"/>
+    <origin xyz="0.03545 -0.0187 0.040325" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-2.18166" upper="0.523599" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_4_link_3">
     <inertial>
-      <origin xyz="0 0 -0.061" rpy="0 0 0"/>
-      <mass value="0.035"/>
-      <inertia ixx="4.93966e-05" ixy="0" ixz="0" iyy="4.93966e-05" iyz="0" izz="1.14229e-06"/>
+      <origin xyz="0.0224347 0.0186499 -0.0205977" rpy="0 -0.162729 0"/>
+      <mass value="0.0197937"/>
+      <inertia ixx="1.44703e-05" ixy="0" ixz="0" iyy="1.35167e-05" iyz="0" izz="3.96041e-06"/>
     </inertial>
+    <!-- geom 74: type 7 not exported yet -->
+    <!-- geom 75: type 7 not exported yet -->
+    <!-- geom 76: type 7 not exported yet -->
+    <!-- geom 77: type 7 not exported yet -->
+    <!-- geom 78: type 7 not exported yet -->
+    <!-- geom 79: type 7 not exported yet -->
     <visual>
-      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.008" length="0.105"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
-    <visual>
-      <origin xyz="0 0 -0.112" rpy="0 0 0"/>
-      <geometry><sphere radius="0.01"/></geometry>
+      <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
+      <geometry><sphere radius="0.005"/></geometry>
       <material name=""><color rgba="0.9 0.45 0.1 1"/></material>
     </visual>
   </link>
   <joint name="leg_4_joint_3" type="revolute">
     <parent link="leg_4_link_2"/><child link="leg_4_link_3"/>
-    <origin xyz="0.077 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.00045 0.05825" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.0872665" upper="2.96706" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_5_link_1">
     <inertial>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.57562e-05" ixy="0" ixz="0" iyy="2.3725e-05" iyz="0" izz="2.32813e-05"/>
+      <origin xyz="0.0333835 0.00025198 0.0255581" rpy="0.157074 -0.000293096 1.59233"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.17236e-05" ixy="0" ixz="0" iyy="2.02251e-05" iyz="0" izz="1.36185e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <geometry><box size="0.05 0.035 0.036"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 81: type 7 not exported yet -->
+    <!-- geom 82: type 7 not exported yet -->
+    <!-- geom 83: type 7 not exported yet -->
+    <!-- geom 84: type 7 not exported yet -->
   </link>
   <joint name="leg_5_joint_1" type="revolute">
     <parent link="base"/><child link="leg_5_link_1"/>
-    <origin xyz="0 0.071 0" rpy="0 0 1.5708"/>
+    <origin xyz="0 0.08605 0" rpy="0 0 1.5708"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.785" upper="0.785" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_5_link_2">
     <inertial>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="5.72565e-05" ixy="0" ixz="0" iyy="5.72565e-05" iyz="0" izz="5.21419e-06"/>
+      <origin xyz="2.68848e-06 0.0192868 0.0412859" rpy="-0.0182902 7.58306e-06 0.000544063"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.59091e-05" ixy="0" ixz="0" iyy="2.26056e-05" iyz="0" izz="1.20282e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <geometry><cylinder radius="0.012" length="0.077"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 85: type 7 not exported yet -->
+    <!-- geom 86: type 7 not exported yet -->
+    <!-- geom 87: type 7 not exported yet -->
+    <!-- geom 88: type 7 not exported yet -->
   </link>
   <joint name="leg_5_joint_2" type="revolute">
     <parent link="leg_5_link_1"/><child link="leg_5_link_2"/>
-    <origin xyz="0.068 0 -0.022" rpy="0 0 0"/>
+    <origin xyz="0.03545 -0.0187 0.040325" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-2.18166" upper="0.523599" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_5_link_3">
     <inertial>
-      <origin xyz="0 0 -0.061" rpy="0 0 0"/>
-      <mass value="0.035"/>
-      <inertia ixx="4.93966e-05" ixy="0" ixz="0" iyy="4.93966e-05" iyz="0" izz="1.14229e-06"/>
+      <origin xyz="0.0224347 0.0186499 -0.0205977" rpy="0 -0.162729 0"/>
+      <mass value="0.0197937"/>
+      <inertia ixx="1.44703e-05" ixy="0" ixz="0" iyy="1.35167e-05" iyz="0" izz="3.96041e-06"/>
     </inertial>
+    <!-- geom 89: type 7 not exported yet -->
+    <!-- geom 90: type 7 not exported yet -->
+    <!-- geom 91: type 7 not exported yet -->
+    <!-- geom 92: type 7 not exported yet -->
+    <!-- geom 93: type 7 not exported yet -->
+    <!-- geom 94: type 7 not exported yet -->
     <visual>
-      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.008" length="0.105"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
-    <visual>
-      <origin xyz="0 0 -0.112" rpy="0 0 0"/>
-      <geometry><sphere radius="0.01"/></geometry>
+      <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
+      <geometry><sphere radius="0.005"/></geometry>
       <material name=""><color rgba="0.9 0.45 0.1 1"/></material>
     </visual>
   </link>
   <joint name="leg_5_joint_3" type="revolute">
     <parent link="leg_5_link_2"/><child link="leg_5_link_3"/>
-    <origin xyz="0.077 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.00045 0.05825" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.0872665" upper="2.96706" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_6_link_1">
     <inertial>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.57562e-05" ixy="0" ixz="0" iyy="2.3725e-05" iyz="0" izz="2.32813e-05"/>
+      <origin xyz="0.0333835 0.00025198 0.0255581" rpy="0.157074 -0.000293096 1.59233"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.17236e-05" ixy="0" ixz="0" iyy="2.02251e-05" iyz="0" izz="1.36185e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.045 0 -0.011" rpy="0 0 0"/>
-      <geometry><box size="0.05 0.035 0.036"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 96: type 7 not exported yet -->
+    <!-- geom 97: type 7 not exported yet -->
+    <!-- geom 98: type 7 not exported yet -->
+    <!-- geom 99: type 7 not exported yet -->
   </link>
   <joint name="leg_6_joint_1" type="revolute">
     <parent link="base"/><child link="leg_6_link_1"/>
-    <origin xyz="0.082 0.057 0" rpy="0 0 0.7854"/>
+    <origin xyz="0.0928551 0.0732273 0" rpy="0 0 1.0472"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.785" upper="0.785" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_6_link_2">
     <inertial>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="5.72565e-05" ixy="0" ixz="0" iyy="5.72565e-05" iyz="0" izz="5.21419e-06"/>
+      <origin xyz="2.68848e-06 0.0192868 0.0412859" rpy="-0.0182902 7.58306e-06 0.000544063"/>
+      <mass value="0.071459"/>
+      <inertia ixx="2.59091e-05" ixy="0" ixz="0" iyy="2.26056e-05" iyz="0" izz="1.20282e-05"/>
     </inertial>
-    <visual>
-      <origin xyz="0.0385 0 0" rpy="0 -1.5708 0"/>
-      <geometry><cylinder radius="0.012" length="0.077"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
+    <!-- geom 100: type 7 not exported yet -->
+    <!-- geom 101: type 7 not exported yet -->
+    <!-- geom 102: type 7 not exported yet -->
+    <!-- geom 103: type 7 not exported yet -->
   </link>
   <joint name="leg_6_joint_2" type="revolute">
     <parent link="leg_6_link_1"/><child link="leg_6_link_2"/>
-    <origin xyz="0.068 0 -0.022" rpy="0 0 0"/>
+    <origin xyz="0.03545 -0.0187 0.040325" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-2.18166" upper="0.523599" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="leg_6_link_3">
     <inertial>
-      <origin xyz="0 0 -0.061" rpy="0 0 0"/>
-      <mass value="0.035"/>
-      <inertia ixx="4.93966e-05" ixy="0" ixz="0" iyy="4.93966e-05" iyz="0" izz="1.14229e-06"/>
+      <origin xyz="0.0224347 0.0186499 -0.0205977" rpy="0 -0.162729 0"/>
+      <mass value="0.0197937"/>
+      <inertia ixx="1.44703e-05" ixy="0" ixz="0" iyy="1.35167e-05" iyz="0" izz="3.96041e-06"/>
     </inertial>
+    <!-- geom 104: type 7 not exported yet -->
+    <!-- geom 105: type 7 not exported yet -->
+    <!-- geom 106: type 7 not exported yet -->
+    <!-- geom 107: type 7 not exported yet -->
+    <!-- geom 108: type 7 not exported yet -->
+    <!-- geom 109: type 7 not exported yet -->
     <visual>
-      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.008" length="0.105"/></geometry>
-      <material name=""><color rgba="0.2 0.2 0.22 1"/></material>
-    </visual>
-    <visual>
-      <origin xyz="0 0 -0.112" rpy="0 0 0"/>
-      <geometry><sphere radius="0.01"/></geometry>
+      <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
+      <geometry><sphere radius="0.005"/></geometry>
       <material name=""><color rgba="0.9 0.45 0.1 1"/></material>
     </visual>
   </link>
   <joint name="leg_6_joint_3" type="revolute">
     <parent link="leg_6_link_2"/><child link="leg_6_link_3"/>
-    <origin xyz="0.077 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.00045 0.05825" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.571" upper="1.571" effort="2.94" velocity="4.7"/>
+    <limit lower="-0.0872665" upper="2.96706" effort="2.94" velocity="4.7"/>
   </joint>
 
   <link name="imu"/>
@@ -411,37 +421,37 @@
   <link name="camera_link"/>
   <joint name="camera_link_fixed" type="fixed">
     <parent link="base"/><child link="camera_link"/>
-    <origin xyz="0.1 0 0.03" rpy="0 0 0"/>
+    <origin xyz="0.1255 5.42288e-06 0.03675" rpy="0 0 0"/>
   </joint>
   <link name="leg_1_foot"/>
   <joint name="leg_1_foot_fixed" type="fixed">
     <parent link="leg_1_link_3"/><child link="leg_1_foot"/>
-    <origin xyz="0 0 -0.112" rpy="0 0 0"/>
+    <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
   </joint>
   <link name="leg_2_foot"/>
   <joint name="leg_2_foot_fixed" type="fixed">
     <parent link="leg_2_link_3"/><child link="leg_2_foot"/>
-    <origin xyz="0 0 -0.112" rpy="0 0 0"/>
+    <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
   </joint>
   <link name="leg_3_foot"/>
   <joint name="leg_3_foot_fixed" type="fixed">
     <parent link="leg_3_link_3"/><child link="leg_3_foot"/>
-    <origin xyz="0 0 -0.112" rpy="0 0 0"/>
+    <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
   </joint>
   <link name="leg_4_foot"/>
   <joint name="leg_4_foot_fixed" type="fixed">
     <parent link="leg_4_link_3"/><child link="leg_4_foot"/>
-    <origin xyz="0 0 -0.112" rpy="0 0 0"/>
+    <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
   </joint>
   <link name="leg_5_foot"/>
   <joint name="leg_5_foot_fixed" type="fixed">
     <parent link="leg_5_link_3"/><child link="leg_5_foot"/>
-    <origin xyz="0 0 -0.112" rpy="0 0 0"/>
+    <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
   </joint>
   <link name="leg_6_foot"/>
   <joint name="leg_6_foot_fixed" type="fixed">
     <parent link="leg_6_link_3"/><child link="leg_6_foot"/>
-    <origin xyz="0 0 -0.112" rpy="0 0 0"/>
+    <origin xyz="0.0225 0.01865 -0.077" rpy="0 0 0"/>
   </joint>
 
   <ros2_control name="h3215" type="system">
@@ -476,7 +486,7 @@
     <joint name="leg_1_joint_2">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.35</param>
+        <param name="initial_value">-1.5708</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -493,7 +503,7 @@
     <joint name="leg_1_joint_3">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-0.25</param>
+        <param name="initial_value">1.2865</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -527,7 +537,7 @@
     <joint name="leg_2_joint_2">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.35</param>
+        <param name="initial_value">-1.5708</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -544,7 +554,7 @@
     <joint name="leg_2_joint_3">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-0.25</param>
+        <param name="initial_value">1.2865</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -578,7 +588,7 @@
     <joint name="leg_3_joint_2">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.35</param>
+        <param name="initial_value">-1.5708</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -595,7 +605,7 @@
     <joint name="leg_3_joint_3">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-0.25</param>
+        <param name="initial_value">1.2865</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -629,7 +639,7 @@
     <joint name="leg_4_joint_2">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.35</param>
+        <param name="initial_value">-1.5708</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -646,7 +656,7 @@
     <joint name="leg_4_joint_3">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-0.25</param>
+        <param name="initial_value">1.2865</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -680,7 +690,7 @@
     <joint name="leg_5_joint_2">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.35</param>
+        <param name="initial_value">-1.5708</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -697,7 +707,7 @@
     <joint name="leg_5_joint_3">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-0.25</param>
+        <param name="initial_value">1.2865</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -731,7 +741,7 @@
     <joint name="leg_6_joint_2">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.35</param>
+        <param name="initial_value">-1.5708</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
@@ -748,7 +758,7 @@
     <joint name="leg_6_joint_3">
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-0.25</param>
+        <param name="initial_value">1.2865</param>
       </state_interface>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>

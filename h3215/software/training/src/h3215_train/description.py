@@ -38,7 +38,8 @@ MOCK_TEMPERATURE = 30.0  # degrees C
 def generate(model_path: Path = morphology.DEFAULT_MODEL) -> dict[Path, str]:
     model = mujoco.MjModel.from_xml_path(str(model_path))
     robot = morphology.from_model(model)
-    source = model_path.resolve().relative_to(morphology.REPO_ROOT)
+    # With / on every OS: files generated on Windows must pass --check on Linux
+    source = model_path.resolve().relative_to(morphology.REPO_ROOT).as_posix()
     return {URDF_PATH: _urdf(model, robot, source), JOINTS_PATH: _joints_yaml(robot, source)}
 
 

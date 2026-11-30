@@ -1,5 +1,5 @@
 # Generated from h3215/hardware/h3215_description/mjcf/h3215.xml by `python -m h3215_train.description`: regenerate, don't edit
-# 6 legs, base 0.1170 m above the ground in the home pose
+# 6 legs, base 0.0449 m above the ground in the home pose
 
 leg_position_controller:
   ros__parameters:
@@ -47,20 +47,20 @@ posture:
       - leg_6_joint_3
     home:
       - 0.0
-      - 0.35
-      - -0.25
+      - -1.5708
+      - 1.2865
       - 0.0
-      - 0.35
-      - -0.25
+      - -1.5708
+      - 1.2865
       - 0.0
-      - 0.35
-      - -0.25
+      - -1.5708
+      - 1.2865
       - 0.0
-      - 0.35
-      - -0.25
+      - -1.5708
+      - 1.2865
       - 0.0
-      - 0.35
-      - -0.25
+      - -1.5708
+      - 1.2865
       - 0.0
-      - 0.35
-      - -0.25
+      - -1.5708
+      - 1.2865

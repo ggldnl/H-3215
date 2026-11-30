@@ -1,15 +1,18 @@
 <!--
-  Provisional H-3215 model, until the CAD exists.
+  H-3215, built from the Fusion design 'Hexapod' (dumped 2026-11-30 11:12:42) by
+  build_mjcf.py, which runs on the PC with Fusion and is not in this repository: change the
+  CAD and rebuild rather than editing this file, then regenerate the ROS description
+  (h3215/hardware/README.md).
 
-  Leg proportions come from H-0996 (coxa 68 mm, femur 77 mm, tibia 122 mm, legs every 45 deg),
-  shapes are primitives and masses are estimates: 55 g per STS3215 plus brackets, and a 1.03 kg
-  base holding the six coxa servos, the Pi 5, the servo board, the battery and the camera.
-  Total: 2.14 kg.
+  Frame: x forward, y left, z up. Legs are numbered clockwise from above: 1 front-right,
+  2 middle-right, 3 rear-right, 4 rear-left, 5 middle-left, 6 front-left. Each leg's bodies
+  share a frame with x pointing out along the leg, so every leg reads the same. Joint angles
+  are 0 in the CAD's pose (keyframe "cad": femurs straight up, tibias folded down against
+  them). Joint 1 (coxa) turns the leg counterclockwise seen from above, positive joints 2
+  (femur) and 3 (tibia) lift.
 
-  Frame: x forward, y left, z up. Legs are numbered like H-0996, clockwise from above:
-  1 front-right, 2 middle-right, 3 rear-right, 4 rear-left, 5 middle-left, 6 front-left.
-  In each leg frame x points out of the body. Joint 1 (coxa) turns the leg around z, positive
-  joint 2 (femur) lifts the femur, positive joint 3 (tibia) swings the foot outward.
+  Each part is defined once: a mesh (meshes/printed_parts/, meshes/components/, in mm) and a
+  default class. Masses: sts3215 55 g, realsense_d435 72 g; every printed part ABS at 1.04 g/cm^3.
 
   The code finds the robot's structure from these names (h3215/software/training/src/h3215_train/morphology.py):
     base                      the body with the free joint, holding site "imu"
@@ -26,144 +29,305 @@
   Add a leg, or a joint to every leg, by following them: training and the ROS description
   adapt. Actuators and joint dynamics are added in training by
   h3215/software/training/src/h3215_train/robot.py.
+
+  Notes from the build:
+  - the neck ('Rivoluzione 43', tilting the camera) is fixed in the CAD's pose
+  - left out (electronics, masses unknown): 18650 x6, 18650_positive_connector x6, fan, raspberry_pi_5, raspberry_pi_ai_hat, waveshare_bus_servo_driver_board
+  - Fusion has no joint limits: default ranges from the CAD's pose (coxa -45..+45 deg, femur -125..+30 deg, tibia -5..+170 deg). Set limits on the joints in Fusion to replace them.
 -->
 <mujoco model="h3215">
-  <compiler angle="radian" autolimits="true"/>
-
+  <compiler angle="radian" meshdir="../meshes" autolimits="true" />
   <default>
+    <mesh scale="0.001 0.001 0.001" />
     <default class="h3215">
-      <joint type="hinge" axis="0 -1 0"/>
-      <geom group="2" contype="0" conaffinity="0" rgba="0.2 0.2 0.22 1"/>
-      <site group="5"/>
-      <default class="coxa">
-        <joint axis="0 0 1" range="-0.785 0.785"/>
-        <geom type="box" pos="0.045 0 -0.011" size="0.025 0.0175 0.018" mass="0.075"/>
+      <site group="5" />
+      <default class="coxa_joint">
+        <joint axis="0 0 1" range="-0.785398 0.785398" />
       </default>
-      <default class="femur">
-        <joint range="-1.571 1.571"/>
-        <geom type="capsule" fromto="0 0 0 0.077 0 0" size="0.012" mass="0.075"/>
+      <default class="femur_joint">
+        <joint axis="0 -1 0" range="-2.18166 0.523599" />
       </default>
-      <default class="tibia">
-        <joint range="-1.571 1.571"/>
-        <geom type="capsule" fromto="0 0 0 0 0 -0.105" size="0.008" mass="0.03"/>
+      <default class="tibia_joint">
+        <joint axis="0 -1 0" range="-0.0872665 2.96706" />
+      </default>
+      <!-- Parts, each defined once: its mesh and material -->
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+        <default class="motor_mount">
+          <geom mesh="motor_mount" material="abs" />
+        </default>
+        <default class="sts3215">
+          <geom mesh="sts3215" material="sts3215" />
+        </default>
+        <default class="motor_enclosure">
+          <geom mesh="motor_enclosure" material="abs" />
+        </default>
+        <default class="raspberry_mounting_plate">
+          <geom mesh="raspberry_mounting_plate" material="abs" />
+        </default>
+        <default class="battery_holder">
+          <geom mesh="battery_holder" material="abs" />
+        </default>
+        <default class="camera_mount">
+          <geom mesh="camera_mount" material="abs" />
+        </default>
+        <default class="realsense_d435_depth_camera">
+          <geom mesh="realsense_d435_depth_camera" material="realsense_d435_depth_camera" />
+        </default>
+        <default class="motor_bracket">
+          <geom mesh="motor_bracket" material="abs" />
+        </default>
+        <default class="tibia">
+          <geom mesh="tibia" material="abs" />
+        </default>
+        <default class="foot_mount">
+          <geom mesh="foot_mount" material="abs" />
+        </default>
+        <default class="foot_socket">
+          <geom mesh="foot_socket" material="foot_socket" />
+        </default>
+        <default class="tibia_shield">
+          <geom mesh="tibia_shield" material="abs" />
+        </default>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" rgba="0.5 0.6 0.7 0.3" />
       </default>
       <default class="foot">
-        <geom type="sphere" pos="0 0 -0.112" size="0.01" mass="0.005" rgba="0.9 0.45 0.1 1"/>
-        <site type="sphere" pos="0 0 -0.112" size="0.011"/>
+        <geom type="sphere" size="0.005" group="3" rgba="0.9 0.45 0.1 1" />
+        <site type="sphere" size="0.0055" />
       </default>
     </default>
   </default>
-
+  <asset>
+    <material name="abs" rgba="0.965 0.965 0.953 1" />
+    <material name="sts3215" rgba="0.098 0.098 0.098 1" />
+    <material name="realsense_d435_depth_camera" rgba="0.796 0.824 0.933 1" />
+    <material name="foot_socket" rgba="0.153 0.153 0.153 1" />
+    <mesh name="motor_mount" file="printed_parts/motor_mount.stl" />
+    <mesh name="sts3215" file="components/sts3215.stl" />
+    <mesh name="motor_enclosure" file="printed_parts/motor_enclosure.stl" />
+    <mesh name="raspberry_mounting_plate" file="printed_parts/raspberry_mounting_plate.stl" />
+    <mesh name="battery_holder" file="printed_parts/battery_holder.stl" />
+    <mesh name="camera_mount" file="printed_parts/camera_mount.stl" />
+    <mesh name="realsense_d435_depth_camera" file="components/realsense_d435_depth_camera.stl" />
+    <mesh name="motor_bracket" file="printed_parts/motor_bracket.stl" />
+    <mesh name="base_collision" file="collision/base_collision.stl" />
+    <mesh name="coxa_collision" file="collision/coxa_collision.stl" />
+    <mesh name="femur_collision" file="collision/femur_collision.stl" />
+    <mesh name="tibia" file="printed_parts/tibia.stl" />
+    <mesh name="foot_mount" file="printed_parts/foot_mount.stl" />
+    <mesh name="foot_socket" file="printed_parts/foot_socket.stl" />
+    <mesh name="tibia_shield" file="printed_parts/tibia_shield.stl" />
+    <mesh name="tibia_collision" file="collision/tibia_collision.stl" />
+  </asset>
   <worldbody>
-    <body name="base" pos="0 0 0.13" childclass="h3215">
-      <freejoint name="floating_base_joint"/>
-      <geom name="base_collision" type="box" size="0.1 0.065 0.03" mass="1.03" rgba="0.75 0.75 0.78 1"/>
-      <site name="imu" pos="0 0 0"/>
-      <!-- The depth camera's mount, provisional: the RealSense driver's frames hang from it -->
-      <site name="camera_link" pos="0.1 0 0.03"/>
-
-      <body name="leg_1_link_1" pos="0.082 -0.057 0" euler="0 0 -0.7854">
-        <joint name="leg_1_joint_1" class="coxa"/>
-        <geom name="leg_1_link_1_collision" class="coxa"/>
-        <body name="leg_1_link_2" pos="0.068 0 -0.022">
-          <joint name="leg_1_joint_2" class="femur"/>
-          <geom name="leg_1_link_2_collision" class="femur"/>
-          <body name="leg_1_link_3" pos="0.077 0 0">
-            <joint name="leg_1_joint_3" class="tibia"/>
-            <geom name="leg_1_link_3_collision" class="tibia"/>
-            <geom name="leg_1_foot_collision" class="foot"/>
-            <site name="leg_1_foot" class="foot"/>
+    <body name="base" pos="0 0 0.0053" childclass="h3215">
+      <freejoint name="floating_base_joint" />
+      <inertial pos="0.0173682 -0.000161966 0.0191196" mass="0.722192" fullinertia="0.00207459 0.0037513 0.00558297 9.93607e-06 -0.000181823 1.79138e-06" />
+      <geom class="motor_mount" pos="-0.01 0 -0.0013" quat="0.707107 0 0 0.707107" />
+      <geom class="sts3215" pos="0.0801051 -0.0511436 0.02765" quat="0.353553 0.353553 0.612372 0.612372" />
+      <geom class="motor_enclosure" pos="0.0738301 -0.040275 0.00085" quat="0.683013 0.683013 0.183013 0.183013" />
+      <geom class="sts3215" pos="0 -0.06055 0.02765" quat="0.5 0.5 0.5 0.5" />
+      <geom class="motor_enclosure" pos="0 -0.048 0.00085" quat="0.707107 0.707107 0 0" />
+      <geom class="sts3215" pos="-0.0801051 -0.0511436 0.02765" quat="0.612372 0.612372 0.353553 0.353553" />
+      <geom class="motor_enclosure" pos="-0.0738301 -0.040275 0.00085" quat="0.683013 0.683013 -0.183013 -0.183013" />
+      <geom class="sts3215" pos="-0.0801051 0.0511436 0.02765" quat="0.612372 0.612372 -0.353553 -0.353553" />
+      <geom class="motor_enclosure" pos="-0.0738301 0.040275 0.00085" quat="0.183013 0.183013 -0.683013 -0.683013" />
+      <geom class="sts3215" pos="0 0.06055 0.02765" quat="0.5 0.5 -0.5 -0.5" />
+      <geom class="motor_enclosure" pos="0 0.048 0.00085" quat="0 0 0.707107 0.707107" />
+      <geom class="sts3215" pos="0.0801051 0.0511436 0.02765" quat="0.353553 0.353553 -0.612372 -0.612372" />
+      <geom class="motor_enclosure" pos="0.0738301 0.040275 0.00085" quat="0.183013 0.183013 0.683013 0.683013" />
+      <geom class="raspberry_mounting_plate" pos="-0.01 0 0.0187" quat="0 0 0 -1" />
+      <geom class="battery_holder" pos="-0.01 0 -0.0013" />
+      <geom class="sts3215" pos="0.07745 -0.00895 0.01125" quat="0 0.707107 0 -0.707107" />
+      <geom class="camera_mount" pos="0.10045 5e-05 0.03675" quat="0.5 0.5 -0.5 -0.5" />
+      <geom class="realsense_d435_depth_camera" pos="0.1255 5e-05 0.03675" quat="0.5 -0.5 0.5 -0.5" />
+      <geom class="motor_enclosure" pos="0.07745 0.01785 -0.0013" quat="0 0 0 1" />
+      <geom class="motor_bracket" pos="0.09745 5e-05 0.03675" quat="0.5 -0.5 -0.5 0.5" />
+      <geom name="base_collision" class="collision" mesh="base_collision" />
+      <site name="imu" />
+      <site name="camera_link" pos="0.1255 5.42288e-06 0.03675" />
+      <body name="leg_1_link_1" pos="0.0928551 -0.0732273 0" quat="0.866025 0 0 -0.5">
+        <joint name="leg_1_joint_1" class="coxa_joint" />
+        <inertial pos="0.0333835 0.00025198 0.0255581" mass="0.071459" fullinertia="2.00642e-05 2.17228e-05 1.37802e-05 -3.54442e-08 -1.02055e-06 -1.96557e-08" />
+        <geom class="motor_bracket" pos="0.02 0 0.01865" quat="0.707107 0 -0.707107 0" />
+        <geom class="motor_enclosure" pos="0.03545 -0.01785 0.002275" />
+        <geom class="sts3215" pos="0.03545 0.00895 0.014825" quat="0.707107 0 0.707107 0" />
+        <geom name="leg_1_link_1_collision" class="collision" mesh="coxa_collision" />
+        <body name="leg_1_link_2" pos="0.03545 -0.0187 0.040325">
+          <joint name="leg_1_joint_2" class="femur_joint" />
+          <inertial pos="2.68848e-06 0.0192868 0.0412859" mass="0.071459" fullinertia="2.59091e-05 2.26021e-05 1.20317e-05 1.79775e-09 0 -1.93421e-07" />
+          <geom class="motor_bracket" pos="0 0.01865 0.02" quat="0 0.707107 -0.707107 0" />
+          <geom class="motor_enclosure" pos="0 0.0008 0.02" />
+          <geom class="sts3215" pos="0 0.0281 0.03275" quat="0.707107 0 0.707107 0" />
+          <geom name="leg_1_link_2_collision" class="collision" mesh="femur_collision" />
+          <body name="leg_1_link_3" pos="0 0.00045 0.05825">
+            <joint name="leg_1_joint_3" class="tibia_joint" />
+            <inertial pos="0.0224347 0.0186499 -0.0205977" mass="0.0197937" fullinertia="1.41944e-05 1.35167e-05 4.23627e-06 0 1.68023e-06 0" />
+            <geom class="motor_bracket" pos="0.02 0.01865 0" quat="0.5 0.5 -0.5 -0.5" />
+            <geom class="tibia" pos="0.02 0.01865 0" quat="0.707107 0 0.707107 0" />
+            <geom class="foot_mount" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="foot_socket" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="tibia_shield" pos="0.023 0.00365 0.0004" quat="0.5 0.5 0.5 0.5" />
+            <geom name="leg_1_link_3_collision" class="collision" mesh="tibia_collision" />
+            <geom name="leg_1_foot_collision" class="foot" pos="0.0225 0.01865 -0.077" />
+            <site name="leg_1_foot" class="foot" pos="0.0225 0.01865 -0.077" />
           </body>
         </body>
       </body>
-
-      <body name="leg_2_link_1" pos="0 -0.071 0" euler="0 0 -1.5708">
-        <joint name="leg_2_joint_1" class="coxa"/>
-        <geom name="leg_2_link_1_collision" class="coxa"/>
-        <body name="leg_2_link_2" pos="0.068 0 -0.022">
-          <joint name="leg_2_joint_2" class="femur"/>
-          <geom name="leg_2_link_2_collision" class="femur"/>
-          <body name="leg_2_link_3" pos="0.077 0 0">
-            <joint name="leg_2_joint_3" class="tibia"/>
-            <geom name="leg_2_link_3_collision" class="tibia"/>
-            <geom name="leg_2_foot_collision" class="foot"/>
-            <site name="leg_2_foot" class="foot"/>
+      <body name="leg_2_link_1" pos="0 -0.08605 0" quat="0.707107 0 0 -0.707107">
+        <joint name="leg_2_joint_1" class="coxa_joint" />
+        <inertial pos="0.0333835 0.00025198 0.0255581" mass="0.071459" fullinertia="2.00642e-05 2.17228e-05 1.37802e-05 -3.54442e-08 -1.02055e-06 -1.96557e-08" />
+        <geom class="motor_bracket" pos="0.02 0 0.01865" quat="0.707107 0 -0.707107 0" />
+        <geom class="motor_enclosure" pos="0.03545 -0.01785 0.002275" />
+        <geom class="sts3215" pos="0.03545 0.00895 0.014825" quat="0.707107 0 0.707107 0" />
+        <geom name="leg_2_link_1_collision" class="collision" mesh="coxa_collision" />
+        <body name="leg_2_link_2" pos="0.03545 -0.0187 0.040325">
+          <joint name="leg_2_joint_2" class="femur_joint" />
+          <inertial pos="2.68848e-06 0.0192868 0.0412859" mass="0.071459" fullinertia="2.59091e-05 2.26021e-05 1.20317e-05 1.79775e-09 0 -1.93421e-07" />
+          <geom class="motor_bracket" pos="0 0.01865 0.02" quat="0 0.707107 -0.707107 0" />
+          <geom class="motor_enclosure" pos="0 0.0008 0.02" />
+          <geom class="sts3215" pos="0 0.0281 0.03275" quat="0.707107 0 0.707107 0" />
+          <geom name="leg_2_link_2_collision" class="collision" mesh="femur_collision" />
+          <body name="leg_2_link_3" pos="0 0.00045 0.05825">
+            <joint name="leg_2_joint_3" class="tibia_joint" />
+            <inertial pos="0.0224347 0.0186499 -0.0205977" mass="0.0197937" fullinertia="1.41944e-05 1.35167e-05 4.23627e-06 0 1.68023e-06 0" />
+            <geom class="motor_bracket" pos="0.02 0.01865 0" quat="0.5 0.5 -0.5 -0.5" />
+            <geom class="tibia" pos="0.02 0.01865 0" quat="0.707107 0 0.707107 0" />
+            <geom class="foot_mount" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="foot_socket" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="tibia_shield" pos="0.023 0.00365 0.0004" quat="0.5 0.5 0.5 0.5" />
+            <geom name="leg_2_link_3_collision" class="collision" mesh="tibia_collision" />
+            <geom name="leg_2_foot_collision" class="foot" pos="0.0225 0.01865 -0.077" />
+            <site name="leg_2_foot" class="foot" pos="0.0225 0.01865 -0.077" />
           </body>
         </body>
       </body>
-
-      <body name="leg_3_link_1" pos="-0.082 -0.057 0" euler="0 0 -2.3562">
-        <joint name="leg_3_joint_1" class="coxa"/>
-        <geom name="leg_3_link_1_collision" class="coxa"/>
-        <body name="leg_3_link_2" pos="0.068 0 -0.022">
-          <joint name="leg_3_joint_2" class="femur"/>
-          <geom name="leg_3_link_2_collision" class="femur"/>
-          <body name="leg_3_link_3" pos="0.077 0 0">
-            <joint name="leg_3_joint_3" class="tibia"/>
-            <geom name="leg_3_link_3_collision" class="tibia"/>
-            <geom name="leg_3_foot_collision" class="foot"/>
-            <site name="leg_3_foot" class="foot"/>
+      <body name="leg_3_link_1" pos="-0.0928551 -0.0732273 0" quat="0.5 0 0 -0.866025">
+        <joint name="leg_3_joint_1" class="coxa_joint" />
+        <inertial pos="0.0333835 0.00025198 0.0255581" mass="0.071459" fullinertia="2.00642e-05 2.17228e-05 1.37802e-05 -3.54442e-08 -1.02055e-06 -1.96557e-08" />
+        <geom class="motor_bracket" pos="0.02 0 0.01865" quat="0.707107 0 -0.707107 0" />
+        <geom class="motor_enclosure" pos="0.03545 -0.01785 0.002275" />
+        <geom class="sts3215" pos="0.03545 0.00895 0.014825" quat="0.707107 0 0.707107 0" />
+        <geom name="leg_3_link_1_collision" class="collision" mesh="coxa_collision" />
+        <body name="leg_3_link_2" pos="0.03545 -0.0187 0.040325">
+          <joint name="leg_3_joint_2" class="femur_joint" />
+          <inertial pos="2.68848e-06 0.0192868 0.0412859" mass="0.071459" fullinertia="2.59091e-05 2.26021e-05 1.20317e-05 1.79775e-09 0 -1.93421e-07" />
+          <geom class="motor_bracket" pos="0 0.01865 0.02" quat="0 0.707107 -0.707107 0" />
+          <geom class="motor_enclosure" pos="0 0.0008 0.02" />
+          <geom class="sts3215" pos="0 0.0281 0.03275" quat="0.707107 0 0.707107 0" />
+          <geom name="leg_3_link_2_collision" class="collision" mesh="femur_collision" />
+          <body name="leg_3_link_3" pos="0 0.00045 0.05825">
+            <joint name="leg_3_joint_3" class="tibia_joint" />
+            <inertial pos="0.0224347 0.0186499 -0.0205977" mass="0.0197937" fullinertia="1.41944e-05 1.35167e-05 4.23627e-06 0 1.68023e-06 0" />
+            <geom class="motor_bracket" pos="0.02 0.01865 0" quat="0.5 0.5 -0.5 -0.5" />
+            <geom class="tibia" pos="0.02 0.01865 0" quat="0.707107 0 0.707107 0" />
+            <geom class="foot_mount" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="foot_socket" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="tibia_shield" pos="0.023 0.00365 0.0004" quat="0.5 0.5 0.5 0.5" />
+            <geom name="leg_3_link_3_collision" class="collision" mesh="tibia_collision" />
+            <geom name="leg_3_foot_collision" class="foot" pos="0.0225 0.01865 -0.077" />
+            <site name="leg_3_foot" class="foot" pos="0.0225 0.01865 -0.077" />
           </body>
         </body>
       </body>
-
-      <body name="leg_4_link_1" pos="-0.082 0.057 0" euler="0 0 2.3562">
-        <joint name="leg_4_joint_1" class="coxa"/>
-        <geom name="leg_4_link_1_collision" class="coxa"/>
-        <body name="leg_4_link_2" pos="0.068 0 -0.022">
-          <joint name="leg_4_joint_2" class="femur"/>
-          <geom name="leg_4_link_2_collision" class="femur"/>
-          <body name="leg_4_link_3" pos="0.077 0 0">
-            <joint name="leg_4_joint_3" class="tibia"/>
-            <geom name="leg_4_link_3_collision" class="tibia"/>
-            <geom name="leg_4_foot_collision" class="foot"/>
-            <site name="leg_4_foot" class="foot"/>
+      <body name="leg_4_link_1" pos="-0.0928551 0.0732273 0" quat="0.5 0 0 0.866025">
+        <joint name="leg_4_joint_1" class="coxa_joint" />
+        <inertial pos="0.0333835 0.00025198 0.0255581" mass="0.071459" fullinertia="2.00642e-05 2.17228e-05 1.37802e-05 -3.54442e-08 -1.02055e-06 -1.96557e-08" />
+        <geom class="motor_bracket" pos="0.02 0 0.01865" quat="0.707107 0 -0.707107 0" />
+        <geom class="motor_enclosure" pos="0.03545 -0.01785 0.002275" />
+        <geom class="sts3215" pos="0.03545 0.00895 0.014825" quat="0.707107 0 0.707107 0" />
+        <geom name="leg_4_link_1_collision" class="collision" mesh="coxa_collision" />
+        <body name="leg_4_link_2" pos="0.03545 -0.0187 0.040325">
+          <joint name="leg_4_joint_2" class="femur_joint" />
+          <inertial pos="2.68848e-06 0.0192868 0.0412859" mass="0.071459" fullinertia="2.59091e-05 2.26021e-05 1.20317e-05 1.79775e-09 0 -1.93421e-07" />
+          <geom class="motor_bracket" pos="0 0.01865 0.02" quat="0 0.707107 -0.707107 0" />
+          <geom class="motor_enclosure" pos="0 0.0008 0.02" />
+          <geom class="sts3215" pos="0 0.0281 0.03275" quat="0.707107 0 0.707107 0" />
+          <geom name="leg_4_link_2_collision" class="collision" mesh="femur_collision" />
+          <body name="leg_4_link_3" pos="0 0.00045 0.05825">
+            <joint name="leg_4_joint_3" class="tibia_joint" />
+            <inertial pos="0.0224347 0.0186499 -0.0205977" mass="0.0197937" fullinertia="1.41944e-05 1.35167e-05 4.23627e-06 0 1.68023e-06 0" />
+            <geom class="motor_bracket" pos="0.02 0.01865 0" quat="0.5 0.5 -0.5 -0.5" />
+            <geom class="tibia" pos="0.02 0.01865 0" quat="0.707107 0 0.707107 0" />
+            <geom class="foot_mount" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="foot_socket" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="tibia_shield" pos="0.023 0.00365 0.0004" quat="0.5 0.5 0.5 0.5" />
+            <geom name="leg_4_link_3_collision" class="collision" mesh="tibia_collision" />
+            <geom name="leg_4_foot_collision" class="foot" pos="0.0225 0.01865 -0.077" />
+            <site name="leg_4_foot" class="foot" pos="0.0225 0.01865 -0.077" />
           </body>
         </body>
       </body>
-
-      <body name="leg_5_link_1" pos="0 0.071 0" euler="0 0 1.5708">
-        <joint name="leg_5_joint_1" class="coxa"/>
-        <geom name="leg_5_link_1_collision" class="coxa"/>
-        <body name="leg_5_link_2" pos="0.068 0 -0.022">
-          <joint name="leg_5_joint_2" class="femur"/>
-          <geom name="leg_5_link_2_collision" class="femur"/>
-          <body name="leg_5_link_3" pos="0.077 0 0">
-            <joint name="leg_5_joint_3" class="tibia"/>
-            <geom name="leg_5_link_3_collision" class="tibia"/>
-            <geom name="leg_5_foot_collision" class="foot"/>
-            <site name="leg_5_foot" class="foot"/>
+      <body name="leg_5_link_1" pos="0 0.08605 0" quat="0.707107 0 0 0.707107">
+        <joint name="leg_5_joint_1" class="coxa_joint" />
+        <inertial pos="0.0333835 0.00025198 0.0255581" mass="0.071459" fullinertia="2.00642e-05 2.17228e-05 1.37802e-05 -3.54442e-08 -1.02055e-06 -1.96557e-08" />
+        <geom class="motor_bracket" pos="0.02 0 0.01865" quat="0.707107 0 -0.707107 0" />
+        <geom class="motor_enclosure" pos="0.03545 -0.01785 0.002275" />
+        <geom class="sts3215" pos="0.03545 0.00895 0.014825" quat="0.707107 0 0.707107 0" />
+        <geom name="leg_5_link_1_collision" class="collision" mesh="coxa_collision" />
+        <body name="leg_5_link_2" pos="0.03545 -0.0187 0.040325">
+          <joint name="leg_5_joint_2" class="femur_joint" />
+          <inertial pos="2.68848e-06 0.0192868 0.0412859" mass="0.071459" fullinertia="2.59091e-05 2.26021e-05 1.20317e-05 1.79775e-09 0 -1.93421e-07" />
+          <geom class="motor_bracket" pos="0 0.01865 0.02" quat="0 0.707107 -0.707107 0" />
+          <geom class="motor_enclosure" pos="0 0.0008 0.02" />
+          <geom class="sts3215" pos="0 0.0281 0.03275" quat="0.707107 0 0.707107 0" />
+          <geom name="leg_5_link_2_collision" class="collision" mesh="femur_collision" />
+          <body name="leg_5_link_3" pos="0 0.00045 0.05825">
+            <joint name="leg_5_joint_3" class="tibia_joint" />
+            <inertial pos="0.0224347 0.0186499 -0.0205977" mass="0.0197937" fullinertia="1.41944e-05 1.35167e-05 4.23627e-06 0 1.68023e-06 0" />
+            <geom class="motor_bracket" pos="0.02 0.01865 0" quat="0.5 0.5 -0.5 -0.5" />
+            <geom class="tibia" pos="0.02 0.01865 0" quat="0.707107 0 0.707107 0" />
+            <geom class="foot_mount" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="foot_socket" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="tibia_shield" pos="0.023 0.00365 0.0004" quat="0.5 0.5 0.5 0.5" />
+            <geom name="leg_5_link_3_collision" class="collision" mesh="tibia_collision" />
+            <geom name="leg_5_foot_collision" class="foot" pos="0.0225 0.01865 -0.077" />
+            <site name="leg_5_foot" class="foot" pos="0.0225 0.01865 -0.077" />
           </body>
         </body>
       </body>
-
-      <body name="leg_6_link_1" pos="0.082 0.057 0" euler="0 0 0.7854">
-        <joint name="leg_6_joint_1" class="coxa"/>
-        <geom name="leg_6_link_1_collision" class="coxa"/>
-        <body name="leg_6_link_2" pos="0.068 0 -0.022">
-          <joint name="leg_6_joint_2" class="femur"/>
-          <geom name="leg_6_link_2_collision" class="femur"/>
-          <body name="leg_6_link_3" pos="0.077 0 0">
-            <joint name="leg_6_joint_3" class="tibia"/>
-            <geom name="leg_6_link_3_collision" class="tibia"/>
-            <geom name="leg_6_foot_collision" class="foot"/>
-            <site name="leg_6_foot" class="foot"/>
+      <body name="leg_6_link_1" pos="0.0928551 0.0732273 0" quat="0.866025 0 0 0.5">
+        <joint name="leg_6_joint_1" class="coxa_joint" />
+        <inertial pos="0.0333835 0.00025198 0.0255581" mass="0.071459" fullinertia="2.00642e-05 2.17228e-05 1.37802e-05 -3.54442e-08 -1.02055e-06 -1.96557e-08" />
+        <geom class="motor_bracket" pos="0.02 0 0.01865" quat="0.707107 0 -0.707107 0" />
+        <geom class="motor_enclosure" pos="0.03545 -0.01785 0.002275" />
+        <geom class="sts3215" pos="0.03545 0.00895 0.014825" quat="0.707107 0 0.707107 0" />
+        <geom name="leg_6_link_1_collision" class="collision" mesh="coxa_collision" />
+        <body name="leg_6_link_2" pos="0.03545 -0.0187 0.040325">
+          <joint name="leg_6_joint_2" class="femur_joint" />
+          <inertial pos="2.68848e-06 0.0192868 0.0412859" mass="0.071459" fullinertia="2.59091e-05 2.26021e-05 1.20317e-05 1.79775e-09 0 -1.93421e-07" />
+          <geom class="motor_bracket" pos="0 0.01865 0.02" quat="0 0.707107 -0.707107 0" />
+          <geom class="motor_enclosure" pos="0 0.0008 0.02" />
+          <geom class="sts3215" pos="0 0.0281 0.03275" quat="0.707107 0 0.707107 0" />
+          <geom name="leg_6_link_2_collision" class="collision" mesh="femur_collision" />
+          <body name="leg_6_link_3" pos="0 0.00045 0.05825">
+            <joint name="leg_6_joint_3" class="tibia_joint" />
+            <inertial pos="0.0224347 0.0186499 -0.0205977" mass="0.0197937" fullinertia="1.41944e-05 1.35167e-05 4.23627e-06 0 1.68023e-06 0" />
+            <geom class="motor_bracket" pos="0.02 0.01865 0" quat="0.5 0.5 -0.5 -0.5" />
+            <geom class="tibia" pos="0.02 0.01865 0" quat="0.707107 0 0.707107 0" />
+            <geom class="foot_mount" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="foot_socket" pos="0.0225 0.01865 -0.076" quat="0 0 0 -1" />
+            <geom class="tibia_shield" pos="0.023 0.00365 0.0004" quat="0.5 0.5 0.5 0.5" />
+            <geom name="leg_6_link_3_collision" class="collision" mesh="tibia_collision" />
+            <geom name="leg_6_foot_collision" class="foot" pos="0.0225 0.01865 -0.077" />
+            <site name="leg_6_foot" class="foot" pos="0.0225 0.01865 -0.077" />
           </body>
         </body>
       </body>
     </body>
   </worldbody>
-
   <sensor>
-    <gyro name="imu_ang_vel" site="imu"/>
-    <velocimeter name="imu_lin_vel" site="imu"/>
-    <accelerometer name="imu_lin_acc" site="imu"/>
-    <framezaxis name="imu_upvector" objtype="body" objname="world" reftype="site" refname="imu"/>
-    <subtreeangmom name="root_angmom" body="base"/>
+    <gyro name="imu_ang_vel" site="imu" />
+    <velocimeter name="imu_lin_vel" site="imu" />
+    <accelerometer name="imu_lin_acc" site="imu" />
+    <framezaxis name="imu_upvector" objtype="body" objname="world" reftype="site" refname="imu" />
+    <subtreeangmom name="root_angmom" body="base" />
   </sensor>
-
   <keyframe>
     <!-- Base pose (ignored, see above), then the joints in the order they appear above -->
-    <key name="home" qpos="0 0 0.13 1 0 0 0  0 0.35 -0.25 0 0.35 -0.25 0 0.35 -0.25 0 0.35 -0.25 0 0.35 -0.25 0 0.35 -0.25"/>
+    <key name="home" qpos="0 0 0.045395 1 0 0 0 0 -1.5708 1.2865 0 -1.5708 1.2865 0 -1.5708 1.2865 0 -1.5708 1.2865 0 -1.5708 1.2865 0 -1.5708 1.2865" />
+    <key name="cad" qpos="0 0 0.0053 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" />
   </keyframe>
 </mujoco>

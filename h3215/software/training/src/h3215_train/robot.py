@@ -91,8 +91,8 @@ H3215_ACTION_SCALE = 0.5  # rad
 # Keyframes.
 ##
 
-# The default pose from the model's "home" keyframe. On H-3215: femur raised 20 deg, tibia
-# 6 deg past vertical, the feet 22 cm from the center. The base starts 1 cm above the height
+# The default pose from the model's "home" keyframe. On H-3215: femurs horizontal, tibias
+# straight down, the feet 18-21 cm from the center. The base starts 1 cm above the height
 # where the feet touch the ground.
 INIT_STATE = EntityCfg.InitialStateCfg(
     pos=(0.0, 0.0, ROBOT.base_height + 0.01),
