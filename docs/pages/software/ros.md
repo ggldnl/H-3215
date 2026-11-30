@@ -8,7 +8,7 @@ The repository holds four ROS packages:
 |---|---|---|
 | `h3215_description` | `h3215/hardware/h3215_description/` | The robot model: `mjcf/h3215.xml`, the URDF **generated from it** (`urdf/h3215.urdf.xacro`, with `config/joints.yaml`), `meshes/` from the CAD (`printed_parts/`, `components/`), and `config/calibration.yaml`, written by hand |
 | `h3215_hardware` | `h3215/software/control/h3215_hardware/` | C++: the ros2_control system for the servo bus (`h3215_hardware/StsSystem`), the `servo_tool` command for setting up and checking servos, and their tests |
-| `h3215_core` | `h3215/software/core/h3215_core/` | Python: the high-level nodes, `posture` and `monitor` |
+| `h3215_core` | `h3215/software/core/h3215_core/` | Python: the high-level nodes, `posture` and `monitor`, and the pet animations (`animations`, on the legs' IK in `kinematics`) |
 | `h3215_bringup` | `h3215/software/core/h3215_bringup/` | The launch files (`control.launch.py`, `camera.launch.py`, `robot.launch.py`) and their configuration (`controllers.yaml`, `core.yaml`) |
 
 ## The workspace

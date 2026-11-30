@@ -3,13 +3,15 @@
 <package format="3">
   <name>h3215_core</name>
   <version>0.1.0</version>
-  <description>H-3215's high-level interface: posture (stand, relax) and monitor (battery, servo health) nodes</description>
+  <description>H-3215's high-level interface: posture (stand, relax) and monitor (battery, servo health) nodes, and the pet animations</description>
   <maintainer email="ggldnl@users.noreply.github.com">Daniel Gigliotti</maintainer>
   <license>TODO</license>
 
+  <exec_depend>ament_index_python</exec_depend>
   <exec_depend>control_msgs</exec_depend>
   <exec_depend>controller_manager_msgs</exec_depend>
   <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>h3215_description</exec_depend>  <!-- the model, for the animations' kinematics -->
   <exec_depend>lifecycle_msgs</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>rclpy</exec_depend>

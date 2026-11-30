@@ -14,7 +14,7 @@ setup(
     zip_safe=True,
     maintainer="Daniel Gigliotti",
     maintainer_email="ggldnl@users.noreply.github.com",
-    description="H-3215's high-level interface: posture and monitor nodes",
+    description="H-3215's high-level interface: posture and monitor nodes, pet animations",
     license="TODO",
     tests_require=["pytest"],
     entry_points={
