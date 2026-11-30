@@ -215,12 +215,12 @@ void status(StsBus & bus, const std::vector<uint8_t> & ids)
 
 void timing(StsBus & bus, const std::vector<uint8_t> & ids)
 {
-  std::vector<double> counts, medians;
+  std::vector<double> counts, medians, p99s;
   std::vector<sts::State> state;
   for (size_t k = 1; k <= ids.size(); ++k) {
     const std::vector<uint8_t> subset(ids.begin(), ids.begin() + k);
     std::vector<double> t;
-    for (int i = 0; i < 300; ++i) {
+    for (int i = 0; i < 1000; ++i) {
       const auto t0 = Clock::now();
       sync_read_state(bus, subset, state);
       t.push_back(ms_since(t0));
@@ -228,29 +228,35 @@ void timing(StsBus & bus, const std::vector<uint8_t> & ids)
     const Stats s = stats(t);
     counts.push_back(k);
     medians.push_back(s.median);
+    p99s.push_back(s.p99);
     std::printf(
       "  sync-read, %zu servo(s): median %.2f  p99 %.2f  max %.2f ms\n", k, s.median, s.p99, s.max);
   }
   // Read time = fixed cost + cost per servo (least squares). With one servo, count it all as per servo
-  double per_servo = medians[0], fixed = 0.0;
-  if (counts.size() > 1) {
+  auto fit = [&](const std::vector<double> & y) {
+    if (counts.size() == 1) {
+      return std::pair{y[0], 0.0};
+    }
     const double n = counts.size();
     const double mx = std::accumulate(counts.begin(), counts.end(), 0.0) / n;
-    const double my = std::accumulate(medians.begin(), medians.end(), 0.0) / n;
+    const double my = std::accumulate(y.begin(), y.end(), 0.0) / n;
     double sxy = 0, sxx = 0;
     for (size_t i = 0; i < counts.size(); ++i) {
-      sxy += (counts[i] - mx) * (medians[i] - my);
+      sxy += (counts[i] - mx) * (y[i] - my);
       sxx += (counts[i] - mx) * (counts[i] - mx);
     }
-    per_servo = sxy / sxx;
-    fixed = my - per_servo * mx;
-  }
-  const double read_18 = fixed + 18 * per_servo;
+    return std::pair{sxy / sxx, my - sxy / sxx * mx};
+  };
+  const auto [per_servo, fixed] = fit(medians);
+  const auto [per_servo_p99, fixed_p99] = fit(p99s);
+  // Bytes on the wire for 18 servos (request with their IDs, then one reply each): the floor for a read
+  const double wire_18 = (8 + 18 * (7 + sts::kStateSize)) * kBitsPerByte * 1000.0 / bus.baudrate();
   const double write_18 = (8 + 18 * 3) * kBitsPerByte * 1000.0 / bus.baudrate();  // no reply
   std::printf("  per servo %.3f ms, fixed %.3f ms\n", per_servo, fixed);
   std::printf(
-    "  projected 18-servo cycle: %.2f write + %.2f read = %.2f ms\n", write_18, read_18,
-    write_18 + read_18);
+    "  projected 18-servo cycle: %.2f write + %.2f read = %.2f ms (p99 %.2f ms), wire time %.2f ms\n",
+    write_18, fixed + 18 * per_servo, write_18 + fixed + 18 * per_servo,
+    write_18 + fixed_p99 + 18 * per_servo_p99, write_18 + wire_18);
 }
 
 // Slow sine around the current positions; reports bus time and tracking error

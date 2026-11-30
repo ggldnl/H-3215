@@ -37,4 +37,4 @@ Each servo's ID follows the joint order: leg 1 joint 1 (coxa) is ID 1, leg 1 joi
 
 ## Bus timing
 
-`servo_tool check` measures a sync read with 1, 2, … servos, fits the time per servo, and projects a full cycle for 18: one write of every target plus one read of every state. That is the time the control loop spends on the bus every cycle, out of 10 ms at 100 Hz.
+`servo_tool check` measures a sync read with 1, 2, … servos, fits the time per servo, and projects a full cycle for 18 (median and p99): one write of every target plus one read of every state. It also prints the wire time, the floor set by the bytes at 1 Mbps; a projection far above it means the time goes to the USB adapter or the OS, not the bus. With 12 servos the fit already has 12 points, so the projection to 18 is reliable. That is the time the control loop spends on the bus every cycle, out of 10 ms at 100 Hz.
